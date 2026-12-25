@@ -32,7 +32,7 @@ The list also contains domains from the [Kahnawake Gaming Commission](https://ga
 
 ## Attribution
 
-The Anjouan data comes from the [Anjouan licence register dataset](https://vantegris.com/data/anjouan/) by Vantegris. Its licence is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository uses only the domains, filters them and converts them to blocklist formats.
+The Anjouan data comes from the [Vantegris License Index](https://vantegris.com/data/anjouan/). Its licence is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository uses only the domains, filters them and converts them to blocklist formats.
 
 ## Report an error
 
