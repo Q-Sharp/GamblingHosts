@@ -105,14 +105,6 @@ def isle_of_man():
     return domains_on_page("https://www.isleofmangsc.com/gambling/supervision/online-gambling-licensee-register/")
 
 
-def kahnawake():
-    return domains_on_page("https://gamingcommission.ca/interactive-gaming/permit-holders/")
-
-
-def kahnawake_warnings():
-    return domains_on_page("https://gamingcommission.ca/interactive-gaming/unlicensed-urls/")
-
-
 def alderney():
     return domains_on_page("https://www.gamblingcontrol.org/applications-guidance/egambling-licensees")
 
@@ -125,8 +117,6 @@ MINIMUM_DOMAINS = {
     anjouan: 2500,
     mga_warnings: 200,
     isle_of_man: 30,
-    kahnawake: 120,
-    kahnawake_warnings: 3,
     alderney: 50,
 }
 
