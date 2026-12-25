@@ -1,0 +1,45 @@
+name: Update blocklist
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-blocklist
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Run tests
+        run: python3 -m unittest
+      - name: Update sources
+        id: update
+        continue-on-error: true
+        run: python3 update_sources.py
+      - name: Validate hosts
+        run: |
+          ! LC_ALL=C grep -nvE '^0\.0\.0\.0 ([a-z0-9_]([a-z0-9_-]*[a-z0-9_])?\.)+([a-z]{2,}|xn--[a-z0-9-]+)$' hosts
+          test -z "$(sort hosts | uniq -d)"
+      - name: Commit and push
+        run: |
+          git add hosts adblock.txt
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "update blocklist from official sources"
+          git push
+      - name: Report failed sources
+        if: steps.update.outcome == 'failure'
+        run: exit 1

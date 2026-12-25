@@ -5055,6 +5055,7 @@
 ||betwinner9.com^
 ||betwinner9.mob^
 ||betwinner9.mobi^
+||betwix.com^
 ||betwiz.co^
 ||betwoon365.com^
 ||betworld.com^
@@ -21680,6 +21681,7 @@
 ||recensionibookmaker.com^
 ||recommendedcasinos.co.uk^
 ||red-direct-n.com^
+||red-play.games^
 ||red-stag-casino.com^
 ||red.win^
 ||red7slots.com^
@@ -24577,6 +24579,7 @@
 ||st666.win^
 ||st66602.com^
 ||st66606.com^
+||st8.io^
 ||stack.bet^
 ||stack99.com^
 ||staffpoker.com^
